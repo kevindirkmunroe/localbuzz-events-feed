@@ -37,7 +37,7 @@ const slides = [
     { src: "/carousel/latine-food-makers.png", label: "Farmers Market" }
 ];
 
-export default function ImageCarousel({timeout = 5000}) {
+export default function ImageCarousel({timeout = 7000}) {
     const [index, setIndex] = useState(0);
 
     useEffect(() => {
