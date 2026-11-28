@@ -77,6 +77,12 @@ function App() {
                 <span className="header-label">
                     Discover Local Events
                 </span>
+                <a
+                    className="promote-link"
+                    href="https://app.airhorn.events"
+                >
+                    + Promote Your Events
+                </a>
             </header>
 
             <div className="feed-layout">
