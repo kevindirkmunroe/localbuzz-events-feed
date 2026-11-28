@@ -1,3 +1,4 @@
+import buildTrackingUrl from "./Tracking.ts";
 
 export type EventItem = {
     event_id: string;
@@ -10,6 +11,7 @@ export type EventItem = {
     price?: string;
     website?: string;
     image?: string;
+    tracking_code?: string;
 };
 
 function formatEventDate(value?: string | null) {
@@ -33,6 +35,10 @@ function formatEventDate(value?: string | null) {
 }
 
 export default function EventCard({ event }: { event: EventItem }) {
+
+    const trackingUrl = event.tracking_code
+        ? `${buildTrackingUrl(event.tracking_code)}`
+        : event.website;
 
     return (
         <article className="event-card">
@@ -85,10 +91,9 @@ export default function EventCard({ event }: { event: EventItem }) {
 
                 <div className="event-card-footer">
                     <strong>{event.price || "See details"}</strong>
-
                     {event.website && (
                         <a
-                            href={event.website}
+                            href={trackingUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                         >

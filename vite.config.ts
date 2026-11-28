@@ -9,6 +9,7 @@ export default defineConfig({
     strictPort: true, // Optional: if true, Vite will exit if the port is already in use
     proxy: {
       "/events": "http://localhost:4000",
+      "/r": "http://localhost:4000",
     },
   },
   define: {
