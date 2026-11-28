@@ -11,7 +11,7 @@ export type EventItem = {
     price?: string;
     website?: string;
     image?: string;
-    tracking_code?: string;
+    tracking_code?: number;
 };
 
 function formatEventDate(value?: string | null) {
