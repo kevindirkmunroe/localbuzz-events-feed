@@ -40,10 +40,25 @@ export default function EventCard({ event }: { event: EventItem }) {
         ? `${buildTrackingUrl(event.tracking_code)}`
         : event.website;
 
+    function isEventToday(startDate: string): boolean {
+        const formatter = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Los_Angeles",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        });
+
+        return formatter.format(new Date(startDate)) ===
+            formatter.format(new Date());
+    }
+
     return (
         <article className="event-card">
-
-            <div className="event-card-image">
+            {isEventToday(event.start_datetime) && (
+                <span style={{padding:"8px", fontWeight: "bold", backgroundColor: "lightblue"}}>Today·{formatEventDate(event.start_datetime).split('·')[1]}&nbsp;👇🏻👇🏼👇🏿</span>
+            )
+            }
+            <div className={"event-card-image"}>
                 {event.image ? (
                     <img
                         src={event.image}
