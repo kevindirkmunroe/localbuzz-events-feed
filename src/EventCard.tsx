@@ -52,6 +52,13 @@ export default function EventCard({ event }: { event: EventItem }) {
             formatter.format(new Date());
     }
 
+    const permalink =
+        `${window.location.origin}/event/${event.event_id}`;
+
+    async function copyPermalink() {
+        await navigator.clipboard.writeText(permalink);
+    }
+
     return (
         <article className="event-card">
             {isEventToday(event.start_datetime) && (
@@ -79,7 +86,6 @@ export default function EventCard({ event }: { event: EventItem }) {
             </div>
 
             <div className="event-card-body">
-
                 <div className="event-card-date">
                     {formatEventDate(event.start_datetime)}
                 </div>
@@ -106,17 +112,27 @@ export default function EventCard({ event }: { event: EventItem }) {
 
                 <div className="event-card-footer">
                     <strong>{event.price || "See details"}</strong>
+
                     {event.website && (
                         <a
                             href={trackingUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Event Website &rarr;
+                            Website ↗
                         </a>
                     )}
+                    <div style={{display: "flex", flexDirection:"row", padding: "1px"}}>
+                        <div onClick={copyPermalink}><img alt="copy-permalink" className="dim-on-hover" style={{width: "20px", height: "20px"}} src={"/icons8-copy-64.png"}/></div>
+                        <a
+                            href={permalink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img alt="permalink" className="dim-on-hover" style={{width: "20px", height: "20px"}} src={"/icons8-link-64.png"}/>
+                        </a>
+                    </div>
                 </div>
-
             </div>
         </article>
     );

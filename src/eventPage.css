@@ -1,0 +1,39 @@
+.event-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    box-sizing: border-box;
+}
+
+.event-page .event-card {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.event-page-back {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.event-page-back:hover {
+    color: #e96729;
+}
+
+@media (max-width: 600px) {
+    .event-page {
+        padding: 16px 12px;
+        gap: 12px;
+    }
+}
