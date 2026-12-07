@@ -253,7 +253,7 @@ a:hover {
   margin: 4px 0;
 
   display: -webkit-box;
-  -webkit-line-clamp: 10;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -387,12 +387,12 @@ a:hover {
 }
 
 .dim-on-hover {
-  transition: filter 0.3s ease;
+  background: white;
 }
 
 .dim-on-hover:hover {
   /* 0.7 = 70% brightness (30% darker) */
-  filter: brightness(0.7);
+  background: yellow;
 }
 
 @media (max-width: 600px) {

@@ -14,6 +14,17 @@
     max-width: none;
     box-sizing: border-box;
 }
+.event-page .event-card-description {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #666;
+    margin: 4px 0;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 30;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
 
 .event-page-back {
     display: inline-flex;

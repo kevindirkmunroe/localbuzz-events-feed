@@ -123,13 +123,13 @@ export default function EventCard({ event }: { event: EventItem }) {
                         </a>
                     )}
                     <div style={{display: "flex", flexDirection:"row", padding: "1px"}}>
-                        <div onClick={copyPermalink}><img alt="copy-permalink" className="dim-on-hover" style={{width: "20px", height: "20px"}} src={"/icons8-copy-64.png"}/></div>
+                        <div title={"Copy Permalink"} onClick={copyPermalink}><img alt="copy-permalink" className="dim-on-hover" style={{width: "20px", height: "20px"}} src={"/icons8-copy-64.png"}/></div>
                         <a
                             href={permalink}
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            <img alt="permalink" className="dim-on-hover" style={{width: "20px", height: "20px"}} src={"/icons8-link-64.png"}/>
+                            <img title={"Permalink"} alt="permalink" className="dim-on-hover" style={{width: "20px", height: "20px"}} src={"/icons8-link-64.png"}/>
                         </a>
                     </div>
                 </div>
